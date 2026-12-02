@@ -6,7 +6,7 @@
 <title>Demure Studio</title>
 <meta name="description" content="Demure Studio: agencia creativa audiovisual. Spots radiales, para redes sociales y YouTube. Seis perspectivas, una misma pasión por crear.">
 <link rel="icon" href="assets/logo.webp">
-<link rel="preload" as="image" href="assets/logo3d/f12.webp">
+<link rel="preload" as="image" href="assets/logo3d/f24.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
@@ -68,7 +68,7 @@ section{position:relative;padding:clamp(96px,13vw,180px) 0}
 
 /* ============ HERO ============ */
 .hero .inner{position:relative;z-index:2}
-.logo3d{position:relative;width:clamp(190px,23vw,310px);aspect-ratio:558/722;margin:18px auto 10px;cursor:grab;touch-action:pan-y}
+.logo3d{position:relative;width:clamp(190px,23vw,310px);aspect-ratio:653/851;margin:18px auto 10px;cursor:grab;touch-action:pan-y}
 .logo3d img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 34px 40px rgba(30,40,110,.25));user-select:none;-webkit-user-drag:none}
 .logo3d .shadow{position:absolute;left:12%;right:12%;bottom:-6%;height:22px;border-radius:50%;background:radial-gradient(rgba(20,25,70,.35),transparent 70%);filter:blur(6px)}
 .drag-hint{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-2);display:inline-flex;gap:8px;align-items:center;margin:0 0 22px}
@@ -454,12 +454,93 @@ dialog[open]{animation:pop .6s var(--spring)}
 
 /* ===== órbita de logos (paso +7) ===== */
 .orbit{position:absolute;inset:0;pointer-events:none;transition:opacity .6s}
-.orbit .lg{position:absolute;left:50%;top:50%;height:clamp(64px,7.5vw,120px);border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 30px 50px -25px rgba(20,20,60,.45);border:3px solid #fff;will-change:transform;transition:filter .3s}
-.orbit .lg img{height:100%;width:auto;display:block}
+.orbit .lg{position:absolute;left:50%;top:50%;will-change:transform}
+.orbit .lg img{display:block;width:auto;height:auto;max-width:clamp(130px,14vw,270px);max-height:clamp(60px,7vw,120px);filter:drop-shadow(0 14px 18px rgba(20,20,60,.22))}
 .numbers.logos-on .floaty{opacity:0!important}
 .numbers:not(.logos-on) .orbit{opacity:0}
-@media (max-width:700px){.orbit .lg{height:52px;border-radius:14px}}
+@media (max-width:700px){.orbit .lg img{max-width:96px;max-height:44px}}
 
+
+/* números: solo +9 con logos */
+.numbers{height:200vh}
+.num-dots,.floaty,.num-bar{display:none!important}
+
+/* ===== significado del logo ===== */
+.logo-why{display:grid;gap:10px;margin-top:18px;max-width:94%}
+.logo-why p{margin:0;color:var(--ink-2);font-size:16px;line-height:1.5;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.logo-why b{color:var(--ink)}
+.chips{grid-template-columns:repeat(2,1fr)!important;gap:12px!important}
+.chip{display:grid;grid-template-columns:34px 1fr;column-gap:12px;row-gap:3px;align-items:start;padding:16px!important}
+.chip span{grid-row:1/4;width:34px!important;height:34px!important;margin:0!important}
+.chip em{font-style:normal;font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:-.01em;color:var(--ink)}
+.chip b{font-size:12px!important;font-weight:600;color:var(--ink-2);letter-spacing:.02em}
+.chip small{font-size:13.5px!important;line-height:1.45;color:var(--ink-2);margin-top:4px}
+@media (max-width:600px){.chips{grid-template-columns:1fr!important}}
+
+/* ===== anatomía del logo ===== */
+@property --ac{syntax:"<color>";inherits:true;initial-value:#a9c6f2}
+.anat{position:relative;margin-top:130px;border-radius:44px;overflow:hidden;isolation:isolate;background:#fff;
+  display:grid;grid-template-columns:1fr minmax(260px,1.05fr) 1fr;grid-template-areas:"left logo info" "tabs tabs tabs";gap:clamp(20px,3vw,48px);
+  padding:clamp(28px,4.5vw,70px);min-height:min(92svh,860px);transition:--ac .9s var(--ease)}
+.anat-bg{position:absolute;inset:0;z-index:-1;background:
+  radial-gradient(40% 55% at var(--hx,50%) var(--hy,45%),color-mix(in srgb,var(--ac) 75%,transparent),transparent 70%),
+  radial-gradient(70% 80% at 100% 100%,color-mix(in srgb,var(--ac) 35%,transparent),transparent 70%),
+  linear-gradient(160deg,#fff,color-mix(in srgb,var(--ac) 14%,#fff));transition:--ac .9s var(--ease)}
+.anat-left{grid-area:left;align-self:center}
+.anat-title{font-size:clamp(38px,4.4vw,72px);font-weight:800;margin-top:16px}
+.anat-keys{list-style:none;padding:0;margin:34px 0 0;display:grid;gap:18px;counter-reset:k}
+.anat-keys li{counter-increment:k;display:grid;grid-template-columns:auto 1fr;column-gap:14px;row-gap:2px;padding-top:16px;border-top:1px solid var(--line)}
+.anat-keys li::before{content:"0" counter(k);grid-row:1/3;font-family:var(--display);font-weight:800;font-size:13px;color:var(--ink-2);padding-top:3px}
+.anat-keys b{font-family:var(--display);font-size:20px;letter-spacing:-.01em}
+.anat-keys span{color:var(--ink-2);font-size:14.5px;line-height:1.5;text-align:justify;hyphens:auto}
+.anat-logo{grid-area:logo;position:relative;align-self:center;justify-self:center;width:min(100%,46svh,430px);aspect-ratio:521/671}
+.anat-logo img{width:100%;height:100%;object-fit:contain;transition:transform 1s var(--ease),filter .6s;transform-origin:var(--hx,50%) var(--hy,50%);filter:drop-shadow(0 30px 40px rgba(20,20,60,.18))}
+.anat.on .anat-logo img{transform:scale(1.07)}
+.hots{position:absolute;inset:0}
+.hot{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:3px solid #fff;background:var(--c);box-shadow:0 6px 16px rgba(0,0,0,.25);padding:0;transition:transform .5s var(--spring)}
+.hot::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid var(--c);opacity:0}
+.hot:hover{transform:scale(1.25)}
+.hot.on{transform:scale(1.45)}
+.hot.on::after{animation:ping 1.6s var(--ease) infinite}
+@keyframes ping{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(2.4)}}
+.anat-info{grid-area:info;align-self:center;position:relative}
+.ai-num{font-family:var(--display);font-weight:800;font-size:13px;letter-spacing:.2em;color:var(--ink-2)}
+.ai-color{font-family:var(--display);font-weight:800;font-size:clamp(56px,7vw,120px);line-height:.85;letter-spacing:-.05em;margin:12px 0 0;color:var(--deep)}
+.ai-emo{font-family:var(--display);font-size:clamp(22px,2vw,30px);font-weight:600;margin:10px 0 0;display:flex;align-items:center;gap:10px}
+.ai-emo::before{content:"";width:34px;height:2px;background:var(--deep)}
+.ai-why{margin:18px 0 0;color:var(--ink-2);font-size:16px;line-height:1.55;max-width:38ch}
+.ai-who{display:flex;align-items:center;gap:14px;margin-top:26px;padding:10px 10px 10px 10px;border-radius:999px;background:rgba(255,255,255,.7);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.9);width:max-content;max-width:100%}
+.ai-who img{width:54px;height:54px;border-radius:50%;object-fit:cover;border:3px solid var(--c)}
+.ai-who b{display:block;font-size:15px}.ai-who small{color:var(--ink-2);font-size:13px}
+.ai-who button{margin-left:6px;border:0;background:var(--ink);color:#fff;border-radius:999px;padding:10px 14px;font-weight:700;font-size:13px}
+.anat-info .in-a{animation:swap .7s var(--ease) both}
+.anat-info .in-a:nth-child(2){animation-delay:.05s}.anat-info .in-a:nth-child(3){animation-delay:.1s}.anat-info .in-a:nth-child(4){animation-delay:.15s}.anat-info .in-a:nth-child(5){animation-delay:.2s}
+.anat-tabs{grid-area:tabs;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;align-self:end}
+.anat-tabs button{position:relative;overflow:hidden;border:1px solid rgba(12,11,17,.1);background:rgba(255,255,255,.6);backdrop-filter:blur(8px);border-radius:16px;padding:12px 14px;text-align:left;display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;transition:background .3s}
+.anat-tabs button i{width:16px;height:16px;border-radius:50%;background:var(--c);flex:0 0 auto}
+.anat-tabs button[aria-selected=true]{background:#fff}
+.anat-tabs button::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--c);transform-origin:left;transform:scaleX(0)}
+.anat-tabs button[aria-selected=true]::after{animation:tabfill var(--dur,5s) linear forwards}
+.anat.paused .anat-tabs button::after{animation-play-state:paused}
+@keyframes tabfill{to{transform:scaleX(1)}}
+@media (max-width:1100px){.anat{grid-template-columns:1fr 1fr;grid-template-areas:"left logo" "info info" "tabs tabs"}}
+@media (max-width:700px){.anat{grid-template-columns:1fr;grid-template-areas:"left" "logo" "info" "tabs";border-radius:30px}.anat-tabs{grid-template-columns:repeat(3,1fr)}.anat-tabs button span{display:none}.anat-tabs button{justify-content:center}.anat-logo{width:min(66vw,290px)}.anat-keys span{text-align:left}.anat{padding:28px 20px}}
+
+/* ===== carrusel 3D v2: portadas protagonistas ===== */
+.cover{height:auto!important;aspect-ratio:auto;min-height:calc(min(860px,70vw) * 9 / 16 + 40px);margin-top:44px}
+.cover .card{width:min(860px,70vw)!important;aspect-ratio:16/9!important;border-radius:24px;box-shadow:0 50px 90px -45px rgba(0,0,0,.95)}
+.cover .card img{transform:none!important}
+.cover .card .shade,.cover .card .info,.cover .card .bars,.cover .card .type{display:none!important}
+.cover .card:not(.active)::after{content:"";position:absolute;inset:0;background:rgba(10,9,16,.35);transition:opacity .6s}
+.cover .card.active{outline:1px solid rgba(255,255,255,.18)}
+.ccap{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:22px;text-align:center}
+.ccap .num{font-family:var(--display);font-weight:800;font-size:14px;letter-spacing:.08em;color:var(--pc,#fff)}
+.ccap h3{font-size:clamp(26px,2.6vw,40px);font-weight:800;color:#fff}
+.ccap .chip2{display:inline-flex;gap:6px;align-items:center;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;border:1px solid rgba(255,255,255,.2);color:#fff;padding:7px 11px;border-radius:999px}
+.ccap .tg{color:#c9c6d6;font-size:15px;margin:0}
+.ccap>*{animation:swap .5s var(--ease) both}
+.cover-nav{margin-top:18px}
+@media (max-width:700px){.cover .card{width:84vw!important}.cover{min-height:calc(84vw * 9 / 16 + 30px)}}
 /* cursor */
 .cursor{position:fixed;left:0;top:0;z-index:150;pointer-events:none;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;mix-blend-mode:difference;transition:width .4s var(--spring),height .4s var(--spring),margin .4s var(--spring)}
 .cursor span{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#000;opacity:0;transition:opacity .2s}
@@ -526,7 +607,7 @@ dialog[open]{animation:pop .6s var(--spring)}
         <p class="lead fade">Seis perspectivas, una sola agencia. Spots radiales, para redes sociales y YouTube, con todo el proceso a la vista.</p>
       </div>
       <div class="hero-logo">
-        <div class="logo3d" id="logo3d" role="img" aria-label="Logotipo 3D de Demure Studio"><span class="shadow"></span><img id="logoFrame" src="assets/logo3d/f12.webp" alt="" draggable="false"></div>
+        <div class="logo3d" id="logo3d" role="img" aria-label="Logotipo 3D de Demure Studio"><span class="shadow"></span><img id="logoFrame" src="assets/logo3d/f24.webp" alt="" draggable="false"></div>
         <p class="drag-hint fade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Muévelo</p>
       </div>
     </div>
@@ -563,7 +644,7 @@ dialog[open]{animation:pop .6s var(--spring)}
     <div class="floaty f3"><img id="fl3" alt="" loading="lazy"></div>
     <div class="orbit" id="orbit" aria-hidden="true"></div>
     <div class="num-bar"><i id="numBar"></i></div>
-    <div class="num-wrap"><div class="num-big" id="numBig">+7</div><div class="num-label" id="numLabel">Proyectos creados</div><div class="num-sub" id="numSub"></div><div class="num-dots" id="numDots"></div></div>
+    <div class="num-wrap"><div class="num-big" id="numBig">+9</div><div class="num-label" id="numLabel">Proyectos creados</div><div class="num-sub" id="numSub"></div><div class="num-dots" id="numDots"></div></div>
   </div>
 </section>
 
@@ -580,17 +661,20 @@ dialog[open]{animation:pop .6s var(--spring)}
       <article class="pillar rv" style="--c:var(--yellow)"><span class="num">03</span><div><h3>Objetivo</h3><p>Desarrollar soluciones publicitarias y audiovisuales que respondan a las necesidades de cada marca, con ideas creativas y recursos narrativos que comuniquen de manera efectiva.</p></div></article>
     </div>
 
-    <div class="logo-concept" id="logo">
-      <div class="logo-tile rv" id="logoTile">
-        <div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a3"></i><i class="a4"></i></div>
-        <img src="assets/logo.webp" alt="Logotipo de Demure Studio" loading="lazy">
+    <div class="anat" id="logo">
+      <div class="anat-bg" aria-hidden="true"></div>
+      <div class="anat-left">
+        <p class="eyebrow">Anatomía del logotipo</p>
+        <h3 class="anat-title">Seis colores,<br>seis perspectivas.</h3>
+        <ol class="anat-keys">
+          <li><b>Forma</b><span>Letras gruesas y onduladas, como imagen en movimiento: lo audiovisual hecho tipografía.</span></li>
+          <li><b>Negro</b><span>La parte <i>demure</i>: sobria, elegante y segura.</span></li>
+          <li><b>Color</b><span>Seis tonos escondidos dentro de las letras, uno por integrante. Toca cada punto.</span></li>
+        </ol>
       </div>
-      <div class="rv">
-        <p class="eyebrow">El logotipo</p>
-        <h3 style="font-size:clamp(38px,5vw,72px);font-weight:800;margin-top:14px">Seis colores, seis perspectivas.</h3>
-        <p class="lead" style="margin-top:16px">Letras negras, gruesas y onduladas, que se mueven como imagen en pantalla. Dentro, seis colores pastel distintos, uno por cada integrante: seis personalidades dentro de una sola forma.</p>
-        <div class="chips" id="chips"></div>
-      </div>
+      <div class="anat-logo" id="anatLogo"><img src="assets/logo.webp" alt="Logotipo de Demure Studio" loading="lazy"><div class="hots" id="hots"></div></div>
+      <div class="anat-info" id="anatInfo" aria-live="polite"></div>
+      <div class="anat-tabs" id="anatTabs" role="tablist" aria-label="Colores del logo"></div>
     </div>
   </div>
 </section>
@@ -611,7 +695,7 @@ dialog[open]{animation:pop .6s var(--spring)}
       <div><p class="eyebrow rv">Proyectos</p><h2 class="rv" style="margin-top:14px;max-width:12ch">Spots que se escuchan, se ven y se comparten.</h2></div>
       <div class="filters rv" id="filters" role="group" aria-label="Filtrar proyectos"></div>
     </div>
-    <div class="cover" id="grid"></div><div class="cover-nav"><button id="cPrev" aria-label="Proyecto anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><span id="cCount">1 / 7</span><button id="cNext" aria-label="Proyecto siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+    <div class="cover" id="grid"></div><div class="ccap" id="ccap" aria-live="polite"></div><div class="cover-nav"><button id="cPrev" aria-label="Proyecto anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><span id="cCount">1 / 7</span><button id="cNext" aria-label="Proyecto siguiente"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
   </div>
 </section>
 
@@ -702,8 +786,8 @@ dialog[open]{animation:pop .6s var(--spring)}
 </main>
 <footer><div class="wrap"><span>© Demure Studio</span><span>Seis perspectivas, una misma pasión por crear.</span></div></footer>
 
-<dialog id="modal" aria-label="Proyecto"><div class="m-scroll" id="mBody"></div></dialog>
-<dialog id="lb" class="lightbox" aria-label="Imagen ampliada"><img id="lbImg" alt=""><button class="nav-lb prev" aria-label="Anterior">‹</button><button class="nav-lb next" aria-label="Siguiente">›</button><button class="m-close" aria-label="Cerrar">✕</button></dialog>
+<dialog id="modal" aria-label="Proyecto"><div class="m-scroll" id="mBody" data-lenis-prevent></div></dialog>
+<dialog id="lb" data-lenis-prevent class="lightbox" aria-label="Imagen ampliada"><img id="lbImg" alt=""><button class="nav-lb prev" aria-label="Anterior">‹</button><button class="nav-lb next" aria-label="Siguiente">›</button><button class="m-close" aria-label="Cerrar">✕</button></dialog>
 
 <script src="data.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -718,7 +802,7 @@ const G=window.gsap;if(G&&window.ScrollTrigger)G.registerPlugin(ScrollTrigger);
 const COLORS=["var(--pink)","var(--blue)","var(--yellow)","var(--sage)","var(--coral)","var(--peach)"];
 
 /* ===================== FRAMES LOGO 3D ===================== */
-const FR=25,frames=[...Array(FR)].map((_,i)=>`assets/logo3d/f${String(i).padStart(2,"0")}.webp`);
+const FR=49,MID=24,frames=[...Array(FR)].map((_,i)=>`assets/logo3d/f${String(i).padStart(2,"0")}.webp`);
 frames.forEach(src=>{const i=new Image();i.src=src});
 function heroIn(){
   if(!G||RM){$$(".hero .fade").forEach(e=>{e.style.opacity=1;e.style.transform="none"});$$(".hero h1 .w>span").forEach(e=>e.style.transform="none");return}
@@ -730,14 +814,14 @@ addEventListener("DOMContentLoaded",heroIn);
 
 /* ===================== HERO: logo 3D real (Blender) ===================== */
 (()=>{
-  const box=$("#logo3d"),img=$("#logoFrame");let target=12,cur=12,drag=null,last=-1,t=0,active=false,idle=0;
+  const box=$("#logo3d"),img=$("#logoFrame");let target=MID,cur=MID,drag=null,last=-1,t=0,active=false,idle=0;
   const set=f=>{const n=Math.max(0,Math.min(FR-1,Math.round(f)));if(n!==last){img.src=frames[n];last=n}};
-  $(".hero").addEventListener("pointermove",e=>{if(drag)return;const r=box.getBoundingClientRect();const k=(e.clientX-(r.left+r.width/2))/(innerWidth/2);target=12+k*12;active=true;idle=0});
+  $(".hero").addEventListener("pointermove",e=>{if(drag)return;const r=box.getBoundingClientRect();const k=(e.clientX-(r.left+r.width/2))/(innerWidth/2);target=MID+k*MID;active=true;idle=0});
   box.addEventListener("pointerdown",e=>{drag={x:e.clientX,f:cur};box.setPointerCapture(e.pointerId)});
-  box.addEventListener("pointermove",e=>{if(drag){target=drag.f-(e.clientX-drag.x)/14;active=true;idle=0}});
+  box.addEventListener("pointermove",e=>{if(drag){target=drag.f-(e.clientX-drag.x)/7;active=true;idle=0}});
   box.addEventListener("pointerup",()=>drag=null);
   (function loop(){t+=.016;idle+=.016;if(idle>2.5)active=false;
-    if(!active&&!RM)target=12+Math.sin(t*.9)*7;
+    if(!active&&!RM)target=MID+Math.sin(t*.9)*MID*.55;
     cur+=(target-cur)*.12;set(cur);
     if(!RM)box.style.transform=`translateY(${Math.sin(t*1.4)*6}px)`;
     requestAnimationFrame(loop)})();
@@ -749,7 +833,7 @@ h1.innerHTML=h1.innerHTML.replace(/<span class="hl">(.*?)<\/span>/,"§$1§").spl
   const hl=part.startsWith("§");return part.replace(/§/g,"").trim().split(/\s+/).filter(Boolean).map(w=>`<span class="w"><span${hl?' class="hl"':""}>${w}</span></span>`).join(" ")}).join(" ");
 
 /* marquee */
-const mq=PROJECTS.map((p,i)=>`<span>${esc(p.brand)}<b style="background:${COLORS[i%6]}"></b></span>`).join("");
+const mq=BRANDS.map((k,i)=>`<span>${esc(BRAND_NAMES[k]||k)}<b style="background:${COLORS[i%6]}"></b></span>`).join("");
 $("#marquee").innerHTML=mq+mq;
 const mq2=["Spots radiales","Redes sociales","YouTube","Guion","Storyboard","Rodaje","Edición"].map((w,i)=>`<span>${w}<b style="background:${["var(--ink)","#4f86d9","#c76aa4"][i%3]}"></b></span>`).join("");
 $("#marquee2").innerHTML=mq2+mq2;
@@ -761,10 +845,29 @@ function lightWords(){const r=man.getBoundingClientRect(),p=Math.min(1,Math.max(
 if(RM)mws.forEach(w=>w.classList.add("lit"));
 
 function tilt(el,img,k){el.addEventListener("pointermove",e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;img.style.transform=`perspective(800px) rotateY(${x*k}deg) rotateX(${-y*k}deg) scale(1.04)`});el.addEventListener("pointerleave",()=>img.style.transform="")}
-tilt($("#logoTile"),$("#logoTile img"),20);
 
-$("#chips").innerHTML=TEAM.map(t=>`<button class="chip" style="--c:${t.c}" data-m="${t.photo}"><span></span><b>${esc(t.role)}</b><small>${esc(t.name)}</small></button>`).join("");
-$("#chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;selectMember(b.dataset.m);goTo("#equipo")});
+/* anatomía del logo: color activo */
+const ANAT={viviana:{x:22,y:25.7,deep:"#d0548f"},daniel:{x:60.3,y:22.5,deep:"#3f78cf"},marco:{x:67.7,y:50.7,deep:"#c9931a"},julio:{x:25.7,y:67.1,deep:"#4f8f55"},gustavo:{x:57.8,y:71.1,deep:"#cf4b47"},valery:{x:87.9,y:80.6,deep:"#d9773a"}};
+const anat=$("#logo"),DUR=5000;let aI=0,aT;
+$("#hots").innerHTML=TEAM.map((t,i)=>`<button class="hot" style="--c:${t.c};left:${ANAT[t.photo].x}%;top:${ANAT[t.photo].y}%" data-a="${i}" aria-label="${esc(t.cname)}: ${esc(t.name)}"></button>`).join("");
+$("#anatTabs").innerHTML=TEAM.map((t,i)=>`<button role="tab" style="--c:${t.c}" data-a="${i}" aria-selected="false"><i></i><span>${esc(t.cname)}</span></button>`).join("");
+anat.style.setProperty("--dur",DUR+"ms");
+function setAnat(i){aI=i;const t=TEAM[i],a=ANAT[t.photo],cs=getComputedStyle(document.documentElement).getPropertyValue(t.c.slice(4,-1)).trim();
+  anat.style.setProperty("--ac",cs||"#a9c6f2");anat.style.setProperty("--hx",(a.x*.38+31)+"%");anat.style.setProperty("--hy",(a.y*.8+10)+"%");
+  $(".anat-logo img").style.transformOrigin=`${a.x}% ${a.y}%`;anat.classList.add("on");
+  $$(".hot").forEach((b,k)=>b.classList.toggle("on",k===i));
+  $$("#anatTabs button").forEach((b,k)=>{b.setAttribute("aria-selected",k===i);if(k===i){b.style.animation="none";void b.offsetWidth;b.style.animation=""}});
+  $("#anatInfo").style.setProperty("--c",t.c);$("#anatInfo").style.setProperty("--deep",a.deep);
+  $("#anatInfo").innerHTML=`<span class="ai-num in-a">${String(i+1).padStart(2,"0")} / 0${TEAM.length}</span>
+   <h4 class="ai-color in-a">${esc(t.cname)}</h4><p class="ai-emo in-a">${esc(t.emo)}</p><p class="ai-why in-a">${esc(t.why)}</p>
+   <div class="ai-who in-a"><img src="assets/team/${t.photo}.webp" alt=""><div><b>${esc(t.name)}</b><small>${esc(t.role)}</small></div><button data-story="${t.photo}">Su historia →</button></div>`;
+  clearTimeout(aT);if(!anat.classList.contains("paused")&&!RM)aT=setTimeout(()=>setAnat((aI+1)%TEAM.length),DUR)}
+anat.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b){setAnat(+b.dataset.a);return}
+  const s=e.target.closest("[data-story]");if(s){selectMember(s.dataset.story);goTo("#equipo")}});
+$("#hots").addEventListener("pointerover",e=>{const b=e.target.closest(".hot");if(b&&+b.dataset.a!==aI)setAnat(+b.dataset.a)});
+anat.addEventListener("pointerenter",()=>{anat.classList.add("paused");clearTimeout(aT)});
+anat.addEventListener("pointerleave",()=>{anat.classList.remove("paused");setAnat(aI)});
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){setAnat(aI)}else clearTimeout(aT)}),{threshold:.3}).observe(anat);
 
 /* ===================== EQUIPO ===================== */
 $("#teamGrid").innerHTML=TEAM.map(t=>`<button class="member" style="--c:${t.c}" data-m="${t.photo}" aria-pressed="false"><img src="assets/team/${t.photo}.webp" alt="${esc(t.full)}" loading="lazy"><span class="meta"><b>${esc(t.name)}</b><small>${esc(t.role)}</small></span></button>`).join("");
@@ -791,8 +894,10 @@ selectMember(TEAM[0].photo);
 const counts={all:PROJECTS.length};PROJECTS.forEach(p=>counts[p.type]=(counts[p.type]||0)+1);
 $("#filters").innerHTML=[["all","Todos"],...Object.entries(TYPES)].map(([k,v],i)=>`<button data-f="${k}" aria-pressed="${i===0}">${v}<sup>${counts[k]||0}</sup></button>`).join("");
 const ico={audio:'<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.6A4 4 0 1 0 14 17V7h4V3z"/></svg>',video:'<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>'};
+const POSTER=p=>p.poster||S(p.cover);
+const PCOL={casino:"#e0a46f",pilsen:"#4fc06b",rappi:"#ff6a4d",inka:"#9bd65a",chifle:"#f3b830",balboni:"#ffffff",heyfit:"#2ec4b6",listo:"#f98a3c",onura:"#4d8bff"};
 $("#grid").innerHTML=PROJECTS.map(p=>`<button class="card" data-id="${p.id}" data-type="${p.type}" aria-label="Ver proyecto ${esc(p.brand)}">
-  <img src="${S(p.cover)}" alt="${esc(p.brand)}: ${esc(p.tagline)}" loading="lazy"><img class="next" alt="" loading="lazy">
+  <img src="${POSTER(p)}" alt="${esc(p.brand)}: ${esc(p.tagline)}" loading="lazy">
   <span class="shade"></span><span class="type">${ico[p.format]}${TYPES[p.type]}</span>
   <span class="bars">${p.preview.map(()=>"<i></i>").join("")}</span>
   <span class="info"><h3>${esc(p.brand)}</h3><p>${esc(p.tagline)}</p></span></button>`).join("")+`<div class="empty" id="empty" hidden>Los spots para YouTube están en producción. Muy pronto aquí.</div>`;
@@ -801,23 +906,17 @@ $("#filters").addEventListener("click",e=>{const b=e.target.closest("button");if
   const show=c=>b.dataset.f==="all"||c.dataset.type===b.dataset.f;let n=0;
   $$(".card").forEach(c=>{const s=show(c);c.classList.toggle("hide",!s);if(s)n++});cI=0;
   $("#empty").hidden=n>0;layoutCards();refresh()});
-$$(".card").forEach(card=>{
-  const p=byId(card.dataset.id),[,b]=card.querySelectorAll("img"),bars=[...card.querySelectorAll(".bars i")];let t,i=0;
-  const step=()=>{bars.forEach((x,k)=>x.className=k<i?"done":k===i?"on":"");b.src=S(p.preview[i]);b.onload=()=>b.style.opacity=1;i=(i+1)%p.preview.length};
-  card.addEventListener("pointerenter",()=>{if(!HOVER)return;i=1;step();t=setInterval(step,900)});
-  card.addEventListener("pointerleave",()=>{clearInterval(t);b.style.opacity=0;bars.forEach(x=>x.className="")});
-});
 const modal=$("#modal");
 function openProject(id){
   const p=byId(id),idx=PROJECTS.indexOf(p),nx=PROJECTS[(idx+1)%PROJECTS.length];
   const player=p.drive?`<iframe class="player${p.format==="audio"?" audio":""}" src="https://drive.google.com/file/d/${p.drive}/preview" allow="autoplay" loading="lazy" title="${esc(p.brand)}"></iframe>`:`<div class="empty-light">La pieza final se publica pronto.</div>`;
-  $("#mBody").innerHTML=`<button class="m-close" aria-label="Cerrar">✕</button><img class="m-hero" src="${S(p.cover)}" alt="${esc(p.brand)}">
+  $("#mBody").innerHTML=`<button class="m-close" aria-label="Cerrar">✕</button><img class="m-hero" src="${POSTER(p)}" alt="${esc(p.brand)}">
   <div class="m-body"><div class="m-head"><div><p class="eyebrow">${TYPES[p.type]}</p><h3 style="margin-top:10px">${esc(p.brand)}</h3></div><p style="margin:0;max-width:30ch;font-family:var(--display);font-size:26px;line-height:1.15">“${esc(p.tagline)}”</p></div>
   <div class="facts"><div><small>Marca</small>${esc(p.brand)}</div><div><small>Formato</small>${TYPES[p.type]}</div><div><small>Objetivo</small>${esc(p.goal)}</div><div><small>Público</small>${esc(p.target)}</div></div>
   <p class="lead" style="max-width:70ch">${esc(p.idea)}</p>
   <p class="m-sub">${p.format==="audio"?"Escucha la cuña":"Mira el spot"}</p>${player}
   <p class="m-sub">Proceso creativo</p><p style="color:var(--ink-2);margin:-6px 0 16px">Insight, idea creativa, guion, storyboard y presupuesto. Toca una lámina para ampliarla.</p>
-  <div class="slides">${p.slides.map((n,k)=>`<button data-lb="${k}"><img src="${S(n)}" alt="${esc(p.brand)}, lámina ${k+1}" loading="lazy"></button>`).join("")}</div>
+  ${p.slides.length?"":`<div class="empty-light">El proceso de este proyecto se publica pronto.</div>`}<div class="slides">${p.slides.map((n,k)=>`<button data-lb="${k}"><img src="${S(n)}" alt="${esc(p.brand)}, lámina ${k+1}" loading="lazy"></button>`).join("")}</div>
   <div class="m-next"><button class="btn btn-dark" data-open="${nx.id}">Siguiente: ${esc(nx.brand)} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>`;
   modal.dataset.id=id;if(!modal.open)modal.showModal();$("#mBody").scrollTop=0;
 }
@@ -867,11 +966,7 @@ $("#contactLinks").innerHTML=links.filter(([k])=>CONTACT[k]).map(([k,f,l])=>`<a 
 /* ===== NÚMEROS sticky ===== */
 const totalSlides=PROJECTS.reduce((a,p)=>a+p.slides.length,0);
 const NUMS=[
- {n:PROJECTS.length,pre:"+",l:"Proyectos creados",s:"Radio, redes sociales y YouTube",c:"#4f86d9",img:[PROJECTS[0].cover,PROJECTS[5].cover,PROJECTS[6].preview[1]]},
- {n:PROJECTS.filter(p=>p.type==="radio").length,pre:"",l:"Cuñas radiales",s:"Pilsen, Rappi e Inka Chips",c:"#c76aa4",img:[PROJECTS[1].cover,PROJECTS[2].cover,PROJECTS[3].preview[1]]},
- {n:PROJECTS.filter(p=>p.type==="redes").length,pre:"",l:"Spots para redes",s:"Casino, Chifle, Balboni y Hey Fit",c:"#3aa39a",img:[PROJECTS[4].cover,PROJECTS[6].cover,PROJECTS[5].preview[2]]},
- {n:totalSlides,pre:"+",l:"Láminas de proceso",s:"Insight, guion, storyboard y presupuesto",c:"#d9a520",img:[49,69,48]},
- {n:TEAM.length,pre:"",l:"Creativos",s:"Dirección, cámara, arte, sonido, edición y producción",c:"#e8877c",img:[40,63,73]}
+ {n:BRANDS.length,pre:"+",l:"Proyectos creados",s:"Radio, redes sociales y YouTube",c:"#4f86d9",img:[PROJECTS[0].cover,PROJECTS[5].cover,PROJECTS[6].preview[1]]},
 ];
 $("#numDots").innerHTML=NUMS.map(()=>"<i></i>").join("");
 let numI=-1;
@@ -895,7 +990,7 @@ function numScroll(){const sec=$("#numeros"),r=sec.getBoundingClientRect();numP=
   requestAnimationFrame(numLoop)})();
 setNum(0);addEventListener("scroll",numScroll,{passive:true});
 /* órbita de los 7 logos */
-const ORB=["pilsen","rappi","inka","casino","chifle","balboni","heyfit"];
+const ORB=BRANDS;
 $("#orbit").innerHTML=ORB.map(k=>`<span class="lg"><img src="assets/logos/${k}.webp" alt="" loading="lazy"></span>`).join("");
 const lgs=$$("#orbit .lg");let orbA=0;
 (function orbLoop(){const on=numI===0;$("#numeros").classList.toggle("logos-on",on);
@@ -915,13 +1010,15 @@ if(G&&window.ScrollTrigger&&!RM){
 let cI=0;
 const visCards=()=>$$("#grid .card:not(.hide)");
 function layoutCards(){const v=visCards(),n=v.length;if(!n)return;cI=Math.max(0,Math.min(cI,n-1));
-  const w=innerWidth<700?.62:.5;
+  const w=innerWidth<700?.7:.56;
   $$("#grid .card").forEach(c=>{if(c.classList.contains("hide")){c.style.opacity=0;c.style.pointerEvents="none";return}
     const off=v.indexOf(c)-cI,a=Math.abs(off);
     c.classList.toggle("active",off===0);c.style.pointerEvents=a>2?"none":"auto";
-    c.style.zIndex=10-a;c.style.opacity=a>2?0:1;c.style.filter=off===0?"none":`brightness(${1-a*.25})`;
-    c.style.transform=`translate(-50%,-50%) translateX(${off*w*100}%) translateZ(${-a*220}px) rotateY(${off*-32}deg)`});
-  $("#cCount").textContent=`${cI+1} / ${n}`}
+    c.style.zIndex=10-a;c.style.opacity=a>2?0:1;c.style.filter=off===0?"none":`brightness(${1-a*.12})`;
+    c.style.transform=`translate(-50%,-50%) translateX(${off*w*100}%) translateZ(${-a*260}px) rotateY(${off*-28}deg)`});
+  $("#cCount").textContent=`${cI+1} / ${n}`;
+  const p=byId(v[cI].dataset.id),i=PROJECTS.indexOf(p),cap=$("#ccap");cap.style.setProperty("--pc",PCOL[p.id]||"#fff");
+  if(cap.dataset.id!==p.id){cap.dataset.id=p.id;cap.innerHTML=`<span class="num">${String(i+1).padStart(2,"0")}</span><h3>${esc(p.brand)}</h3><span class="chip2">${ico[p.format]}${TYPES[p.type]}</span><p class="tg">“${esc(p.tagline)}”</p>`}}
 $("#cPrev").onclick=()=>{cI=(cI-1+visCards().length)%visCards().length;layoutCards()};
 $("#cNext").onclick=()=>{cI=(cI+1)%visCards().length;layoutCards()};
 let cx0=null;$("#grid").addEventListener("pointerdown",e=>cx0=e.clientX);
@@ -948,6 +1045,8 @@ let lenis=null;
 if(window.Lenis&&!RM){lenis=new Lenis({duration:1.15,smoothWheel:true});
   (function r(t){lenis.raf(t);requestAnimationFrame(r)})(0);
   if(window.ScrollTrigger)lenis.on("scroll",ScrollTrigger.update)}
+/* al abrir un proyecto o la galería se pausa el scroll suave: la ventana usa su propio scroll */
+$$("dialog").forEach(d=>{new MutationObserver(()=>{const any=$$("dialog").some(x=>x.open);if(lenis)any?lenis.stop():lenis.start();document.documentElement.style.overflow=any?"hidden":""}).observe(d,{attributes:true,attributeFilter:["open"]})});
 function goTo(sel){nav.classList.remove("open");lenis?lenis.scrollTo(sel,{offset:-10}):$(sel).scrollIntoView({behavior:"smooth"})}
 $$('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();goTo(a.getAttribute("href"))}));
 function refresh(){if(window.ScrollTrigger)ScrollTrigger.refresh()}
