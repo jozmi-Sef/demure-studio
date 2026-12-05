@@ -548,7 +548,7 @@ dialog[open]{animation:pop .6s var(--spring)}
 @media (max-width:700px){.cover{--cw:86vw;min-height:calc(86vw * 9 / 16 + 30px)!important}}
 
 /* ===== prácticas v3: línea de tiempo horizontal ===== */
-.p3{position:relative;height:var(--p3h,300vh)}
+#practicas.p3{position:relative;height:var(--p3h,300vh)}
 .p3-stick{position:sticky;top:0;height:100svh;padding:clamp(70px,9vh,96px) clamp(10px,1.4vw,20px) clamp(10px,1.4vw,20px)}
 .p3-panel{position:relative;height:100%;border-radius:44px;background:#fff;overflow:hidden;display:flex;flex-direction:column;padding:clamp(24px,3.4vw,56px) 0 clamp(18px,2.4vw,34px)}
 .p3-panel .aurora{opacity:.7}
@@ -579,7 +579,7 @@ dialog[open]{animation:pop .6s var(--spring)}
 .p3-card.dim{opacity:.5}
 .p3-hint{position:relative;z-index:1;margin:0;padding:0 clamp(24px,3.4vw,56px);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
 @media (max-width:820px),(max-height:560px){
-  .p3{height:auto!important}.p3-stick{position:relative;height:auto;padding:60px 10px}
+  #practicas.p3{height:auto!important}.p3-stick{position:relative;height:auto;padding:60px 10px}
   .p3-panel{border-radius:32px}.p3-head{flex-direction:column;align-items:flex-start}.p3-count{text-align:left}
   .p3-track{transform:none!important;overflow-x:auto;scroll-snap-type:x mandatory;padding-top:28px;padding-bottom:18px;scrollbar-width:none}
   .p3-card{width:80vw;scroll-snap-align:center}.p3-card.dim{opacity:1}.p3-hint{display:none}.p3-rail{display:none}}
