@@ -596,6 +596,19 @@ dialog[open]{animation:pop .6s var(--spring)}
 .loop.hold .it:hover{opacity:1;filter:none;transform:scale(1.04);z-index:2}
 .lightbox video{width:100%;max-height:calc(100svh - 24px);background:#000;display:block}
 @media (prefers-reduced-motion:reduce){.loop{overflow-x:auto}}
+/* ===== ajustes responsive (celular y tablet) ===== */
+.anat>*{min-width:0}
+.h-touch{display:none}
+.nav ul a,.nav .bar>.btn,.nav .brand{white-space:nowrap}
+@media (max-width:1240px) and (min-width:1021px){.nav ul a{padding:8px 8px;font-size:13px}.nav .bar{gap:10px}}
+@media (hover:none){.h-mouse{display:none}.h-touch{display:inline}}
+@media (max-width:1100px){.anat{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media (max-width:700px){
+  .anat{grid-template-columns:minmax(0,1fr)!important}
+  .ai-who{flex-wrap:wrap;border-radius:24px}.ai-who button{margin-left:auto}
+  .anat-keys span{text-align:left}
+  .member .chip,.member [class*=role]{font-size:10px}
+}
 /* cursor */
 .cursor{position:fixed;left:0;top:0;z-index:150;pointer-events:none;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;mix-blend-mode:difference;transition:width .4s var(--spring),height .4s var(--spring),margin .4s var(--spring)}
 .cursor span{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#000;opacity:0;transition:opacity .2s}
@@ -772,7 +785,7 @@ dialog[open]{animation:pop .6s var(--spring)}
 <section class="bts" id="bts">
   <div class="wrap rail-hint">
     <div><p class="eyebrow rv">Detrás de cámaras</p><h2 class="rv" style="margin-top:14px">Lo que no sale en cámara.</h2></div>
-    <p class="lead rv" style="margin:0">Rodajes, sets y edición: así trabajamos cuando la cámara apunta hacia nosotros. Pasa el mouse para detener y toca para ampliar.</p>
+    <p class="lead rv" style="margin:0">Rodajes, sets y edición: así trabajamos cuando la cámara apunta hacia nosotros. <span class="h-mouse">Pasa el mouse para detener y toca para ampliar.</span><span class="h-touch">Desliza la vista y toca una foto para ampliarla.</span></p>
   </div>
   <div class="loop" id="rail"><div class="loop-track" id="loopTrack"></div></div>
 </section>
@@ -1114,7 +1127,9 @@ $$("[data-tilt]").forEach(card=>{
     card.style.setProperty("--mx",x*100+"%");card.style.setProperty("--my",y*100+"%");
     if(HOVER&&!RM&&innerWidth>1020)card.style.transform=`${card.classList.contains("p2")?"translateY(-14px) ":""}rotateY(${(x-.5)*10}deg) rotateX(${(.5-y)*8}deg)`});
   card.addEventListener("pointerleave",()=>card.style.transform="")});
-if(G&&window.ScrollTrigger&&!RM)G.from(".svc .plan",{y:120,opacity:0,rotateX:18,stagger:.12,duration:1.2,ease:"power3.out",scrollTrigger:{trigger:".svc .plans",start:"top 85%"}});
+if(G&&window.ScrollTrigger&&!RM)G.fromTo(".svc .plan",{y:120,opacity:0,rotateX:18},{y:0,opacity:1,rotateX:0,stagger:.12,duration:1.2,ease:"power3.out",clearProps:"transform,opacity",scrollTrigger:{trigger:".svc .plans",start:"top 85%",once:true}});
+/* recalcula los disparadores de animación cuando cambia el alto de la página (imágenes que cargan tarde, celular) */
+if(window.ScrollTrigger){let rt=0;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>ScrollTrigger.refresh(),250)}).observe(document.body);addEventListener("load",()=>ScrollTrigger.refresh())}
 /* ===================== NAV, SCROLL, CURSOR ===================== */
 const nav=$("#nav"),mb=$(".menu-btn");mb.onclick=()=>{const o=nav.classList.toggle("open");mb.setAttribute("aria-expanded",o)};
 let lenis=null;
